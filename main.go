@@ -1,5 +1,6 @@
 // Simple Go Calculator
-// Prompts the user for two integers and displays their sum.
+// Prompts the user for two integers and displays the results
+// of addition, subtraction, multiplication, and division.
 package main
 
 import "fmt"
@@ -15,7 +16,15 @@ func main() {
 	fmt.Print("Enter the second integer: ")
 	fmt.Scan(&num2)
 
-	// Compute and display the sum
-	sum := num1 + num2
-	fmt.Printf("Sum: %d + %d = %d\n", num1, num2, sum)
+	// Compute and display the results
+	fmt.Printf("Sum: %d + %d = %d\n", num1, num2, num1+num2)
+	fmt.Printf("Difference: %d - %d = %d\n", num1, num2, num1-num2)
+	fmt.Printf("Product: %d * %d = %d\n", num1, num2, num1*num2)
+
+	// New feature: division, with a check so we never divide by zero
+	if num2 != 0 {
+		fmt.Printf("Quotient: %d / %d = %.2f\n", num1, num2, float64(num1)/float64(num2))
+	} else {
+		fmt.Println("Quotient: cannot divide by zero")
+	}
 }
